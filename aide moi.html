@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECLIC - Formulaires d'Enregistrement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-card {
+            transition: all 0.3s ease;
+        }
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-600">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">D</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">DECLIC</h1>
+                        <p class="text-sm text-gray-600">Formulaires d'Enregistrement</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="flex items-center space-x-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Date du jour</p>
+                            <p class="text-lg font-semibold text-gray-800" id="currentDate"></p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="showDashboard()" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                                📊 Voir Tableau de Bord
+                            </button>
+                            <button onclick="showAccueil()" class="w-full bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors">
+                                🏢 Accueil
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        <!-- Main Form Selection -->
+        <div id="formSelection" class="fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Bienvenue chez DECLIC</h2>
+                <p class="text-xl text-gray-600">Choisissez votre catégorie pour vous enregistrer</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Staff Card -->
+                <div class="form-card bg-white rounded-xl shadow-lg p-8 text-center cursor-pointer border-2 border-transparent hover:border-blue-500" onclick="showForm('staff')">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">👔</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Staff</h3>
+                    <p class="text-gray-600 mb-6">Employés et personnel permanent de DECLIC</p>
+                    <button class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        S'enregistrer comme Staff
+                    </button>
+                </div>
+
+                <!-- Volunteer Card -->
+                <div class="form-card bg-white rounded-xl shadow-lg p-8 text-center cursor-pointer border-2 border-transparent hover:border-green-500" onclick="showForm('volunteer')">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🤝</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Volontaire</h3>
+                    <p class="text-gray-600 mb-6">Bénévoles et volontaires participant aux activités</p>
+                    <button class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                        S'enregistrer comme Volontaire
+                    </button>
+                </div>
+
+                <!-- Intern Card -->
+                <div class="form-card bg-white rounded-xl shadow-lg p-8 text-center cursor-pointer border-2 border-transparent hover:border-yellow-500" onclick="showForm('intern')">
+                    <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🎓</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Stagiaire</h3>
+                    <p class="text-gray-600 mb-6">Étudiants en stage ou formation pratique</p>
+                    <button class="w-full bg-yellow-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-yellow-700 transition-colors">
+                        S'enregistrer comme Stagiaire
+                    </button>
+                </div>
+
+                <!-- Partner Card -->
+                <div class="form-card bg-white rounded-xl shadow-lg p-8 text-center cursor-pointer border-2 border-transparent hover:border-purple-500" onclick="showForm('partner')">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">🤝</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3">Partenaire</h3>
+                    <p class="text-gray-600 mb-6">Partenaires externes et collaborateurs</p>
+                    <button class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                        S'enregistrer comme Partenaire
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Form -->
+        <div id="staffForm" class="hidden fade-in">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">👔</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Enregistrement Staff</h2>
+                    <p class="text-gray-600">Veuillez remplir vos informations personnelles</p>
+                </div>
+
+                <form onsubmit="submitStaffForm(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text" id="staffPrenom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre prénom">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text" id="staffNom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre nom">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Matricule *</label>
+                        <input type="text" id="staffMatricule" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre matricule d'employé">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Département</label>
+                        <select id="staffDepartement" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Sélectionnez votre département</option>
+                            <option value="Administration">Administration</option>
+                            <option value="Formation">Formation</option>
+                            <option value="Projets">Projets</option>
+                            <option value="Communication">Communication</option>
+                            <option value="Finances">Finances</option>
+                            <option value="Ressources Humaines">Ressources Humaines</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Poste occupé</label>
+                        <input type="text" id="staffPoste" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Votre fonction/poste">
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="showFormSelection()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            ← Retour
+                        </button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            ✅ S'enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Volunteer Form -->
+        <div id="volunteerForm" class="hidden fade-in">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Enregistrement Volontaire</h2>
+                    <p class="text-gray-600">Merci de votre engagement bénévole</p>
+                </div>
+
+                <form onsubmit="submitVolunteerForm(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text" id="volunteerPrenom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Votre prénom">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text" id="volunteerNom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Votre nom">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Numéro de téléphone *</label>
+                        <input type="tel" id="volunteerTelephone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Votre numéro de téléphone">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="volunteerEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Votre adresse email">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Domaine d'intérêt</label>
+                        <select id="volunteerDomaine" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                            <option value="">Choisissez votre domaine d'intérêt</option>
+                            <option value="Éducation">Éducation</option>
+                            <option value="Santé">Santé</option>
+                            <option value="Environnement">Environnement</option>
+                            <option value="Social">Social</option>
+                            <option value="Culture">Culture</option>
+                            <option value="Sport">Sport</option>
+                            <option value="Technologie">Technologie</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Disponibilité</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" value="Matin" class="mr-2"> Matin (8h-12h)
+                                </label>
+                            </div>
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" value="Après-midi" class="mr-2"> Après-midi (14h-18h)
+                                </label>
+                            </div>
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" value="Week-end" class="mr-2"> Week-end
+                                </label>
+                            </div>
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" value="Soirée" class="mr-2"> Soirée (18h-20h)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="showFormSelection()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            ← Retour
+                        </button>
+                        <button type="submit" class="flex-1 bg-green-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                            ✅ S'enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Intern Form -->
+        <div id="internForm" class="hidden fade-in">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">🎓</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Enregistrement Stagiaire</h2>
+                    <p class="text-gray-600">Bienvenue pour votre période de stage</p>
+                </div>
+
+                <form onsubmit="submitInternForm(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text" id="internPrenom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Votre prénom">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text" id="internNom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Votre nom">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Domicile/Ville *</label>
+                        <input type="text" id="internDomicile" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Votre ville de résidence">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Établissement d'études *</label>
+                        <input type="text" id="internEtablissement" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Nom de votre école/université">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Niveau d'études</label>
+                            <select id="internNiveau" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                <option value="">Sélectionnez votre niveau</option>
+                                <option value="Bac">Bac</option>
+                                <option value="Bac+1">Bac+1</option>
+                                <option value="Bac+2">Bac+2</option>
+                                <option value="Bac+3">Bac+3</option>
+                                <option value="Bac+4">Bac+4</option>
+                                <option value="Bac+5">Bac+5</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Durée du stage (jours) *</label>
+                            <input type="number" id="internDuree" required min="1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Ex: 30">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Domaine de stage</label>
+                        <input type="text" id="internDomaine" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Ex: Informatique, Marketing, RH...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                        <input type="tel" id="internTelephone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Votre numéro de téléphone">
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="showFormSelection()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            ← Retour
+                        </button>
+                        <button type="submit" class="flex-1 bg-yellow-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-yellow-700 transition-colors">
+                            ✅ S'enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Partner Form -->
+        <div id="partnerForm" class="hidden fade-in">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">🤝</span>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Enregistrement Partenaire</h2>
+                    <p class="text-gray-600">Merci pour votre collaboration</p>
+                </div>
+
+                <form onsubmit="submitPartnerForm(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text" id="partnerPrenom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre prénom">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text" id="partnerNom" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre nom">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Organisation/Structure *</label>
+                        <input type="text" id="partnerStructure" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Nom de votre organisation">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Région *</label>
+                            <input type="text" id="partnerRegion" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre région">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pays *</label>
+                            <input type="text" id="partnerPays" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre pays">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Fonction/Poste</label>
+                        <input type="text" id="partnerFonction" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre fonction dans l'organisation">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Type de partenariat</label>
+                        <select id="partnerType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                            <option value="">Sélectionnez le type</option>
+                            <option value="Technique">Partenariat Technique</option>
+                            <option value="Financier">Partenariat Financier</option>
+                            <option value="Institutionnel">Partenariat Institutionnel</option>
+                            <option value="Académique">Partenariat Académique</option>
+                            <option value="Commercial">Partenariat Commercial</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email de contact</label>
+                        <input type="email" id="partnerEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre email professionnel">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone</label>
+                        <input type="tel" id="partnerTelephone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent" placeholder="Votre numéro de téléphone">
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="showFormSelection()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            ← Retour
+                        </button>
+                        <button type="submit" class="flex-1 bg-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                            ✅ S'enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Accueil Page -->
+        <div id="accueilPage" class="hidden fade-in">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-4xl font-bold text-gray-800">🏢 ACCUEIL DECLIC</h2>
+                        <button onclick="showFormSelection()" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                            ← Retour aux Formulaires
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Accueil Card -->
+                <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 rounded-2xl shadow-2xl p-12 text-white text-center mb-8">
+                    <div class="mb-8">
+                        <h3 class="text-5xl font-bold mb-4">Bienvenue chez DECLIC</h3>
+                        <p class="text-blue-100 text-xl">Centre d'Excellence pour le Développement et l'Innovation</p>
+                    </div>
+                    
+                    <div class="bg-white bg-opacity-20 rounded-xl p-8 backdrop-blur-sm mb-8">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">📅</div>
+                                <p class="text-blue-100 mb-2 text-lg">Date du jour</p>
+                                <p class="text-2xl font-bold" id="accueilPageDate"></p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">🕐</div>
+                                <p class="text-blue-100 mb-2 text-lg">Heure actuelle</p>
+                                <p class="text-2xl font-bold" id="accueilPageTime"></p>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">👥</div>
+                                <p class="text-blue-100 mb-2 text-lg">Personnes présentes</p>
+                                <p class="text-2xl font-bold" id="accueilPageTotal">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur-sm">
+                            <div class="text-3xl mb-2">👔</div>
+                            <p class="text-sm text-blue-100">Staff</p>
+                            <p class="text-xl font-bold" id="accueilStaffCount">0</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur-sm">
+                            <div class="text-3xl mb-2">🤝</div>
+                            <p class="text-sm text-blue-100">Volontaires</p>
+                            <p class="text-xl font-bold" id="accueilVolunteerCount">0</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur-sm">
+                            <div class="text-3xl mb-2">🎓</div>
+                            <p class="text-sm text-blue-100">Stagiaires</p>
+                            <p class="text-xl font-bold" id="accueilInternCount">0</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4 backdrop-blur-sm">
+                            <div class="text-3xl mb-2">🤝</div>
+                            <p class="text-sm text-blue-100">Partenaires</p>
+                            <p class="text-xl font-bold" id="accueilPartnerCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-blue-100 text-lg mb-4">
+                            Merci de vous enregistrer à votre arrivée • Bonne journée chez DECLIC
+                        </p>
+                        <button onclick="showFormSelection()" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-bold text-lg hover:bg-blue-50 transition-colors shadow-lg">
+                            ✨ S'enregistrer maintenant
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4">📊 Statistiques du jour</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Première arrivée:</span>
+                                <span class="font-semibold text-gray-800" id="premiereArrivee">--:--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Dernière arrivée:</span>
+                                <span class="font-semibold text-gray-800" id="derniereArrivee">--:--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Total enregistrements:</span>
+                                <span class="font-semibold text-blue-600" id="totalEnregistrements">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4">🎯 Actions rapides</h4>
+                        <div class="space-y-3">
+                            <button onclick="showDashboard()" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition-colors">
+                                📊 Voir le tableau de bord complet
+                            </button>
+                            <button onclick="showFormSelection()" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                                📝 Nouvel enregistrement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden fade-in">
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">📊 Tableau de Bord</h2>
+                    <button onclick="showFormSelection()" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        ← Retour aux Formulaires
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Staff Enregistré</p>
+                                <p class="text-3xl font-bold text-blue-600" id="staffCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">👔</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Volontaires</p>
+                                <p class="text-3xl font-bold text-green-600" id="volunteerCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🤝</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-yellow-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Stagiaires</p>
+                                <p class="text-3xl font-bold text-yellow-600" id="internCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🎓</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Partenaires</p>
+                                <p class="text-3xl font-bold text-purple-600" id="partnerCount">0</p>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <span class="text-2xl">🤝</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Registrations -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">📋 Enregistrements Récents</h3>
+                <div class="space-y-3" id="recentRegistrations">
+                    <div class="text-center text-gray-500 py-8">
+                        Aucun enregistrement récent
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accueil Section -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-lg p-8 text-white text-center">
+                <div class="mb-6">
+                    <h3 class="text-3xl font-bold mb-2">🏢 ACCUEIL DECLIC</h3>
+                    <p class="text-blue-100 text-lg">Centre d'accueil et de suivi des visiteurs</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-20 rounded-lg p-6 backdrop-blur-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">📅</div>
+                            <p class="text-sm text-blue-100 mb-1">Date du jour</p>
+                            <p class="text-xl font-bold" id="accueilDate"></p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">🕐</div>
+                            <p class="text-sm text-blue-100 mb-1">Heure actuelle</p>
+                            <p class="text-xl font-bold" id="accueilTime"></p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="text-4xl mb-2">👥</div>
+                            <p class="text-sm text-blue-100 mb-1">Total présences</p>
+                            <p class="text-xl font-bold" id="totalPresences">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-blue-100 text-sm">
+                        Bienvenue dans notre espace d'accueil • Merci de vous enregistrer à votre arrivée
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-md w-full mx-4 success-animation">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-3xl">✅</span>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Enregistrement Réussi!</h3>
+                <p class="text-gray-600 mb-6" id="successMessage">Votre enregistrement a été effectué avec succès.</p>
+                <div class="space-y-3">
+                    <button onclick="closeSuccessModal(); showFormSelection();" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                        Nouvel Enregistrement
+                    </button>
+                    <button onclick="closeSuccessModal(); showDashboard();" class="w-full bg-green-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                        Voir le Tableau de Bord
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let staffData = JSON.parse(localStorage.getItem('staffData')) || [];
+        let volunteerData = JSON.parse(localStorage.getItem('volunteerData')) || [];
+        let internData = JSON.parse(localStorage.getItem('internData')) || [];
+        let partnerData = JSON.parse(localStorage.getItem('partnerData')) || [];
+
+        // Initialize current date
+        function updateCurrentDate() {
+            const today = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = today.toLocaleDateString('fr-FR', options);
+        }
+
+        // Navigation functions
+        function showFormSelection() {
+            hideAllSections();
+            document.getElementById('formSelection').classList.remove('hidden');
+        }
+
+        function showForm(type) {
+            hideAllSections();
+            document.getElementById(`${type}Form`).classList.remove('hidden');
+        }
+
+        function showDashboard() {
+            hideAllSections();
+            document.getElementById('dashboard').classList.remove('hidden');
+            updateDashboard();
+        }
+
+        function showAccueil() {
+            hideAllSections();
+            document.getElementById('accueilPage').classList.remove('hidden');
+            updateAccueilPage();
+        }
+
+        function hideAllSections() {
+            const sections = ['formSelection', 'staffForm', 'volunteerForm', 'internForm', 'partnerForm', 'dashboard', 'accueilPage'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+        }
+
+        // Form submission functions
+        function submitStaffForm(event) {
+            event.preventDefault();
+            
+            const now = new Date();
+            const heureArrivee = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            
+            const newStaff = {
+                id: Date.now(),
+                prenom: document.getElementById('staffPrenom').value,
+                nom: document.getElementById('staffNom').value,
+                matricule: document.getElementById('staffMatricule').value,
+                departement: document.getElementById('staffDepartement').value,
+                poste: document.getElementById('staffPoste').value,
+                heureArrivee: heureArrivee,
+                heureDepart: '',
+                date: now.toLocaleDateString('fr-FR')
+            };
+            
+            staffData.push(newStaff);
+            saveData();
+            addRecentRegistration(`${newStaff.prenom} ${newStaff.nom} (Staff) s'est enregistré(e)`);
+            showSuccessModal(`Bienvenue ${newStaff.prenom}! Votre enregistrement staff a été effectué avec succès.`);
+            clearForm('staff');
+        }
+
+        function submitVolunteerForm(event) {
+            event.preventDefault();
+            
+            const now = new Date();
+            const heureArrivee = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            
+            // Get selected availability
+            const availabilityCheckboxes = document.querySelectorAll('#volunteerForm input[type="checkbox"]:checked');
+            const availability = Array.from(availabilityCheckboxes).map(cb => cb.value).join(', ');
+            
+            const newVolunteer = {
+                id: Date.now(),
+                prenom: document.getElementById('volunteerPrenom').value,
+                nom: document.getElementById('volunteerNom').value,
+                telephone: document.getElementById('volunteerTelephone').value,
+                email: document.getElementById('volunteerEmail').value,
+                domaine: document.getElementById('volunteerDomaine').value,
+                disponibilite: availability,
+                heureArrivee: heureArrivee,
+                heureDepart: '',
+                date: now.toLocaleDateString('fr-FR')
+            };
+            
+            volunteerData.push(newVolunteer);
+            saveData();
+            addRecentRegistration(`${newVolunteer.prenom} ${newVolunteer.nom} (Volontaire) s'est enregistré(e)`);
+            showSuccessModal(`Merci ${newVolunteer.prenom}! Votre enregistrement volontaire a été effectué avec succès.`);
+            clearForm('volunteer');
+        }
+
+        function submitInternForm(event) {
+            event.preventDefault();
+            
+            const now = new Date();
+            const heureArrivee = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            
+            const newIntern = {
+                id: Date.now(),
+                prenom: document.getElementById('internPrenom').value,
+                nom: document.getElementById('internNom').value,
+                domicile: document.getElementById('internDomicile').value,
+                etablissement: document.getElementById('internEtablissement').value,
+                niveau: document.getElementById('internNiveau').value,
+                duree: document.getElementById('internDuree').value,
+                domaine: document.getElementById('internDomaine').value,
+                telephone: document.getElementById('internTelephone').value,
+                heureArrivee: heureArrivee,
+                heureDepart: '',
+                date: now.toLocaleDateString('fr-FR')
+            };
+            
+            internData.push(newIntern);
+            saveData();
+            addRecentRegistration(`${newIntern.prenom} ${newIntern.nom} (Stagiaire) s'est enregistré(e)`);
+            showSuccessModal(`Bienvenue ${newIntern.prenom}! Votre enregistrement stagiaire a été effectué avec succès.`);
+            clearForm('intern');
+        }
+
+        function submitPartnerForm(event) {
+            event.preventDefault();
+            
+            const newPartner = {
+                id: Date.now(),
+                prenom: document.getElementById('partnerPrenom').value,
+                nom: document.getElementById('partnerNom').value,
+                structure: document.getElementById('partnerStructure').value,
+                region: document.getElementById('partnerRegion').value,
+                pays: document.getElementById('partnerPays').value,
+                fonction: document.getElementById('partnerFonction').value,
+                type: document.getElementById('partnerType').value,
+                email: document.getElementById('partnerEmail').value,
+                telephone: document.getElementById('partnerTelephone').value,
+                date: new Date().toLocaleDateString('fr-FR')
+            };
+            
+            partnerData.push(newPartner);
+            saveData();
+            addRecentRegistration(`${newPartner.prenom} ${newPartner.nom} (Partenaire) s'est enregistré(e)`);
+            showSuccessModal(`Bienvenue ${newPartner.prenom}! Votre enregistrement partenaire a été effectué avec succès.`);
+            clearForm('partner');
+        }
+
+        // Utility functions
+        function clearForm(type) {
+            const form = document.querySelector(`#${type}Form form`);
+            form.reset();
+            // Uncheck all checkboxes
+            const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+        }
+
+        function showSuccessModal(message) {
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        function updateDashboard() {
+            document.getElementById('staffCount').textContent = staffData.length;
+            document.getElementById('volunteerCount').textContent = volunteerData.length;
+            document.getElementById('internCount').textContent = internData.length;
+            document.getElementById('partnerCount').textContent = partnerData.length;
+            updateAccueilSection();
+        }
+
+        function updateAccueilSection() {
+            // Update date
+            const today = new Date();
+            const dateOptions = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('accueilDate').textContent = today.toLocaleDateString('fr-FR', dateOptions);
+            
+            // Update time
+            const timeOptions = { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('accueilTime').textContent = today.toLocaleTimeString('fr-FR', timeOptions);
+            
+            // Update total presences
+            const totalPresences = staffData.length + volunteerData.length + internData.length + partnerData.length;
+            document.getElementById('totalPresences').textContent = totalPresences;
+        }
+
+        function updateAccueilPage() {
+            // Update date and time for accueil page
+            const today = new Date();
+            const dateOptions = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const timeOptions = { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            
+            document.getElementById('accueilPageDate').textContent = today.toLocaleDateString('fr-FR', dateOptions);
+            document.getElementById('accueilPageTime').textContent = today.toLocaleTimeString('fr-FR', timeOptions);
+            
+            // Update counts
+            document.getElementById('accueilStaffCount').textContent = staffData.length;
+            document.getElementById('accueilVolunteerCount').textContent = volunteerData.length;
+            document.getElementById('accueilInternCount').textContent = internData.length;
+            document.getElementById('accueilPartnerCount').textContent = partnerData.length;
+            
+            const totalPresences = staffData.length + volunteerData.length + internData.length + partnerData.length;
+            document.getElementById('accueilPageTotal').textContent = totalPresences;
+            
+            // Update statistics
+            const allData = [...staffData, ...volunteerData, ...internData, ...partnerData];
+            const todayData = allData.filter(person => person.date === today.toLocaleDateString('fr-FR'));
+            
+            if (todayData.length > 0) {
+                const arrivals = todayData.map(person => person.heureArrivee).filter(time => time);
+                if (arrivals.length > 0) {
+                    arrivals.sort();
+                    document.getElementById('premiereArrivee').textContent = arrivals[0];
+                    document.getElementById('derniereArrivee').textContent = arrivals[arrivals.length - 1];
+                }
+            }
+            
+            document.getElementById('totalEnregistrements').textContent = todayData.length;
+        }
+
+        function addRecentRegistration(message) {
+            const container = document.getElementById('recentRegistrations');
+            const now = new Date();
+            const time = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            
+            const registration = document.createElement('div');
+            registration.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg fade-in';
+            registration.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span class="text-gray-800">${message}</span>
+                </div>
+                <span class="text-sm text-gray-500">${time}</span>
+            `;
+            
+            if (container.children.length === 1 && container.children[0].textContent.includes('Aucun enregistrement')) {
+                container.innerHTML = '';
+            }
+            
+            container.insertBefore(registration, container.firstChild);
+            
+            // Keep only last 10 registrations
+            while (container.children.length > 10) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('staffData', JSON.stringify(staffData));
+            localStorage.setItem('volunteerData', JSON.stringify(volunteerData));
+            localStorage.setItem('internData', JSON.stringify(internData));
+            localStorage.setItem('partnerData', JSON.stringify(partnerData));
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            showFormSelection();
+            updateDashboard();
+            
+            // Update time every second for accueil section and accueil page
+            setInterval(function() {
+                if (!document.getElementById('dashboard').classList.contains('hidden')) {
+                    updateAccueilSection();
+                }
+                if (!document.getElementById('accueilPage').classList.contains('hidden')) {
+                    updateAccueilPage();
+                }
+            }, 1000);
+            
+            // Load initial data if exists
+            if (staffData.length > 0 || volunteerData.length > 0 || internData.length > 0 || partnerData.length > 0) {
+                addRecentRegistration('Données précédentes chargées');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'984adc89938f12aa',t:'MTc1ODgwNjg3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
